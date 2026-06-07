@@ -17,7 +17,7 @@ import os, json
 from openai import OpenAI
 
 client = LandingAIADE(
-    apikey="",
+    apikey="YXZmbmFjNHNlMm5ndXY2OWNqcHQyOmV3czNzQklXWHZCcGRZczFQUzEySXZvT3M3Sm93TFVZ",
     environment="production",
 )
 
@@ -139,6 +139,7 @@ def AI_scan(request):
 
 def doc_class(source_text):
     # ⚠️ put your own key here or in env
+    OPENAI_API_KEY = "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"
     os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
     client = OpenAI(api_key=OPENAI_API_KEY)
 
