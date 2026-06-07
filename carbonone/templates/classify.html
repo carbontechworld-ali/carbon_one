@@ -1,0 +1,104 @@
+{% extends 'base.html' %} {% block title %} Scan {% endblock %}
+
+{% block content %}
+
+<div class="col">
+    <div class = 'row'>
+        <nav class="navbar bg-body-secondary">
+            <h3 class = "p-2" style = "font-family:Schibsted Grotesk">Data classification</h3>
+        </nav>
+    </div>
+        <div class = 'row'>
+            <div class = "d-flex justify-content-left">
+                <div class="col-sm-11 m-3 shadow-sm">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title m-1" style = "font-family:Schibsted Grotesk">Workboard</h5>
+                        </div>
+                        <div class="card-header">
+                            <div class = "d-flex">
+                                <h6 class = "my-1 me-2 ms-1" style = "font-family:Schibsted Grotesk; font-size: 16px;">Sort</h6>
+                                <select class="form-select form-select-sm h-50" style = "font-family:Schibsted Grotesk; font-size: 14px;width: 100px;">
+                                    <option selected  style = "font-family:Schibsted Grotesk">No.</option>
+                                    <option value="1"  style = "font-family:Schibsted Grotesk">Scope</option>
+                                        <option value="2"  style = "font-family:Schibsted Grotesk">Value</option>
+                                        <option value="3"  style = "font-family:Schibsted Grotesk">Paid</option>
+                                </select>
+                                <h6 class = "my-1 me-2 ms-4" style = "font-family:Schibsted Grotesk; font-size: 16px;">Filter</h6>
+                                <div class="input-group" style = "width: 200px;">
+                                    <select class="form-select form-select-sm" style = "font-family:Schibsted Grotesk; font-size: 14px;width: 100px;">
+                                        <option selected  style = "font-family:Schibsted Grotesk">Scope</option>
+                                        <option value="1"  style = "font-family:Schibsted Grotesk">Issuer</option>
+                                        <option value="2"  style = "font-family:Schibsted Grotesk">Date</option>
+                                        <option value="3"  style = "font-family:Schibsted Grotesk">Currency</option>
+                                    </select>
+                                    <select class="form-select form-select-sm" style = "font-family:Schibsted Grotesk; font-size: 14px;width: 100px;">
+                                        <option selected  style = "font-family:Schibsted Grotesk">1</option>
+                                        <option value="1"  style = "font-family:Schibsted Grotesk">-</option>
+                                        <option value="2"  style = "font-family:Schibsted Grotesk">-</option>
+                                    </select>
+                                </div>
+                                <h6 class = "my-1 me-2 ms-4" style = "font-family:Schibsted Grotesk; font-size: 16px;">Search</h6>
+                                <div class="input-group" style = "width: 200px;">
+                                    <input class="form-control form-control-sm border" type="text" placeholder="Search item" style = "font-family:Schibsted Grotesk">
+                                    <button type="button" class="btn btn-sm btn-success" style = "font-family:Schibsted Grotesk">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body" >
+                            <div class = "my-container">
+                                <div class="overflow-auto" style="height: 400px; overflow-x: scroll;">
+                                    <table class="table">
+                                        <thead>
+                                          <tr>
+                                            <th class = "col-1" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">#</th>
+                                            <th class = "col-3" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Item name</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Doc. No.</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Issuer</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Issuance</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Due Date</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Scope</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Subclass</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Value</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Unit</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Total</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Curr.</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">EF cal.</th>
+                                            <th class = "col-2" scope="col" style = "font-family:Schibsted Grotesk; size:10px;">Conf.</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody id = "resultBody">
+                                          <tr>
+                                            
+                                          </tr>
+                                          
+                                        </tbody>
+                                      </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" id = "confirm-btn" class="btn btn-primary" style = "font-family:Schibsted Grotesk">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                  </svg>
+                                Confirm
+                            </a> 
+                            <a href="#" id = "export-class-btn" class="btn btn-danger disabled" style = "font-family:Schibsted Grotesk">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-down" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M3.5 10a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 0 0 1h2A1.5 1.5 0 0 0 14 9.5v-8A1.5 1.5 0 0 0 12.5 0h-9A1.5 1.5 0 0 0 2 1.5v8A1.5 1.5 0 0 0 3.5 11h2a.5.5 0 0 0 0-1z"/>
+                                    <path fill-rule="evenodd" d="M7.646 15.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 14.293V5.5a.5.5 0 0 0-1 0v8.793l-2.146-2.147a.5.5 0 0 0-.708.708z"/>
+                                  </svg>
+                                Export
+                            </a> 
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+  </div>
+{% endblock %}

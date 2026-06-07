@@ -1,0 +1,533 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{% block title %} C3ARBON {% endblock %}</title>
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+		<link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet">
+		<link rel="stylesheet" href="{% static 'style.css' %}">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<div class="row">
+			<div class="d-flex flex-column p-3 text-white vh-100 bg-dark shadow-lg" style="width: 220px;">
+				<a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+				<img class = "image" src = "{% static 'Logo.svg' %}" width = '45' height = '30'>
+				<span class="fs-4" style = "font-family:Rubik">Carbon DPT</span>
+				</a>
+				<hr>
+				<ul class="nav nav-pills flex-column mb-auto" id = "sidebar-options">
+				<li class="nav-item">
+					<a href="{% url 'home'%}" class="nav-link text-white">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door" viewBox="0 0 16 16">
+							<path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/>
+						</svg>
+						<span style = "font-family:Schibsted Grotesk">Home</span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a href="{% url 'scan'%}" class="nav-link text-white">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-break" viewBox="0 0 16 16">
+							<path d="M0 10.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5M12 0H4a2 2 0 0 0-2 2v7h1V2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7h1V2a2 2 0 0 0-2-2m2 12h-1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2H2v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2z"/>
+						  </svg>
+					<span style = "font-family:Schibsted Grotesk">Scan</span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a href="{% url 'classify'%}" class="nav-link text-white">
+						<svg id = "clasify" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-table" viewBox="0 0 16 16">
+							<path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/>
+						</svg>
+						<span style = "font-family:Schibsted Grotesk">Classify</span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a href="{% url 'export'%}" class="nav-link text-white">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-save2" viewBox="0 0 16 16">
+							<path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1 1v4.5h2a.5.5 0 0 1 .354.854l-2.5 2.5a.5.5 0 0 1-.708 0l-2.5-2.5A.5.5 0 0 1 5.5 6.5h2V2a2 2 0 0 1 2-2H14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h2.5a.5.5 0 0 1 0 1z"/>
+						</svg>
+						<span style = "font-family:Schibsted Grotesk">Export</span>
+					</a>
+				</li>
+				</ul>
+				<hr>
+				<div class="dropdown">
+				<a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+					<img src="https://media.licdn.com/dms/image/v2/D5603AQEKq_C-nlpMJA/profile-displayphoto-scale_400_400/B56ZqT8WXAHYAg-/0/1763418667250?e=1769040000&v=beta&t=ZsDAdM8ha_4J2HAZaWcV2sfmo6GDL-FmTRcgwrEMRH0" alt="" width="32" height="32" class="rounded-circle me-2">
+					<strong>Hilman Ali</strong>
+				</a>
+				<ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+					<li><a class="dropdown-item" href="#">New project...</a></li>
+					<li><a class="dropdown-item" href="#">Settings</a></li>
+					<li><a class="dropdown-item" href="#">Profile</a></li>
+					<li><hr class="dropdown-divider"></li>
+					<li><a class="dropdown-item" href="#">Sign out</a></li>
+				</ul>
+				</div>
+			</div>
+			{%block content%} {%endblock%}
+		  </div>
+	</body>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+	<script>
+		// Get the full URL of the current page
+		const currentUrl = window.location.href;
+
+		// Select all navigation links
+		const navLinks = document.querySelectorAll('.nav-link.text-white');
+
+		// Loop through the links
+		navLinks.forEach(link => {
+			// Check if the link's href matches the current page URL
+			if (link.href === currentUrl) {
+				// Add the 'active' class
+				link.classList.add('active');
+				// Optional: Add aria-current="page" for accessibility
+				link.setAttribute('aria-current', 'page'); 
+			}
+		});
+	</script>
+	<script>
+		var { jsPDF } = window.jspdf;
+		const rowsData = new Map();
+		const rowsJSON = {};
+		document.addEventListener('DOMContentLoaded', () => {
+			if (document.getElementById("scanTable")) {
+				sessionStorage.clear();
+				let isDirty = false;
+				let table = document.getElementById('scanTable');
+				let addButton = document.getElementById('addRowTable');
+				const deleteTargetText = document.getElementById("deleteTargetText");
+				function updateRowNumbers() {
+					const rows = document.querySelectorAll("#scanTable tr");
+					rows.forEach((row1, index) => {
+					const numberCell = row1.querySelector(".row-number");
+					row1.dataset.rowId = "row_" + index;
+					if (numberCell) {
+						numberCell.textContent = index + 1;
+					}
+					});
+				}
+				function exportReview(rowId) {
+					const rowData = rowsData.get(rowId);
+					const doc = new jsPDF();
+					doc.text(rowData.text, 10, 10);
+					doc.save(rowData.itemname + ".pdf");
+				}
+				function addRow() {
+					const rowTemplate = document.createElement("tr");
+					rowTemplate.className = "d-flex";
+					rowTemplate.setAttribute("data-row-id","");
+					rowTemplate.innerHTML =`
+					<th class = "col-1 row-number" scope="row">1</th>
+						<td class = "col-3">
+							<input class="form-control form-control-sm border border-secondary filename-input" type="text" placeholder="Item name" name="filename[]">
+						</td>
+						<td class = "col-1 text-end text-muted file-size">-</td>
+						<td class = "col-3">
+							<div class = "col">
+								<input type="file" name="files[]" class="d-none real-file-input" accept=".pdf,image/*" required>
+								<button type="button" class="btn btn-sm btn-outline-success upload-btn" style = "font-family:Schibsted Grotesk" name="files[]">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-upload" viewBox="0 0 16 16">
+										<path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+										<path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z"/>
+									</svg>
+									Upload
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-success view-file-btn" style = "font-family:Schibsted Grotesk">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-text-fill" viewBox="0 0 16 16">
+										<path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z"/>
+									</svg>
+									View
+								</button>
+								<button type="button" class="btn btn-sm btn-danger delete-row-btn" style = "font-family:Schibsted Grotesk">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+										<path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+										<path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+									</svg>
+									Delete
+								</button>
+							</div>
+							<div class = "row">
+								<div class = "col">
+									<label style = "font-family:Schibsted Grotesk">File:</label>
+									<span class="ms-2 file-label text-muted">No file chosen</span>
+								</div>
+							</div>
+						</td>
+						<td class = "col-3">
+							<button type="button" class="btn btn-sm btn-outline-success review-btn disabled" style = "font-family:Schibsted Grotesk">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-table" viewBox="0 0 16 16">
+									<path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/>
+								</svg>
+								Review
+							</button>
+							<button type="button" class="export-btn btn btn-sm btn-link disabled" style = "font-family:Schibsted Grotesk">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+									<path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+									<path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+								</svg>
+								Export
+							</button>
+						</td>
+						<td class = "col-1">
+							<div class = "status-cell d-flex justify-content-left">
+								<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
+									<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+									<path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
+								</svg>
+							</div>
+						</td>
+					`;
+					table.appendChild(rowTemplate);
+					updateRowNumbers();
+					isDirty = true;
+				}
+				function formatBytes(bytes) {
+					if (bytes === 0) return "0 B";
+					const k = 1024;
+					const sizes = ["B", "KB", "MB", "GB", "TB"];
+					const i = Math.floor(Math.log(bytes) / Math.log(k));
+					return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+				}
+				function openReviewModal(rowId) {
+					const rowData = rowsData.get(rowId);
+				
+					const textEl = document.getElementById("reviewText");
+					textEl.innerHTML = rowData.text || "(No data yet)";
+				
+					const modal = new bootstrap.Modal(document.getElementById("reviewModal"));
+					modal.show();
+				
+					// Copy button
+					document.getElementById("copyReviewBtn").onclick = () => {
+					navigator.clipboard.writeText(textEl.textContent);
+					};
+				}
+				// Attach the addRow function to the button's click event
+				addButton.addEventListener('click', addRow);
+				// Bootstrap modal instance
+				const deleteModal = new bootstrap.Modal(document.getElementById("confirmDeleteModal"));
+				let rowToDelete = null;
+				table.addEventListener("click", function (e) {
+					if (e.target.classList.contains("delete-row-btn")) {
+						rowToDelete = e.target.closest("tr");
+						// Inject text (try file input name or description)
+						const filename = rowToDelete.querySelector(".filename-input");
+
+						let label = "this item";
+						if (filename && filename.value.trim() !== "") {
+							label = filename.value.trim();
+						}
+						
+						deleteTargetText.textContent = label;
+						deleteModal.show();
+					} else if (e.target.classList.contains("review-btn")){
+						rowToReview = openReviewModal(e.target.closest("tr").dataset.rowId);
+					} else if (e.target.classList.contains("export-btn")) {
+						exportReview(e.target.closest("tr").dataset.rowId);
+					}
+				});
+				table.addEventListener("click", function (e) {
+					if (e.target.classList.contains("upload-btn")) {
+						const row = e.target.closest("tr");
+						const fileInput = row.querySelector(".real-file-input");
+						fileInput.click(); // open file picker
+					}
+				});
+				table.addEventListener("change", function (e) {
+					if (e.target.classList.contains("real-file-input")) {
+					const row = e.target.closest("tr");
+					const label = row.querySelector(".file-label");
+					const label_filename = row.querySelector(".filename-input");
+					const sizeCell = row.querySelector(".file-size");
+					const viewBtn = row.querySelector(".view-file-btn");
+					const allowedTypes = [
+							"application/pdf",
+							"image/png",
+							"image/jpeg",
+							"image/webp",
+							"image/gif"
+						];
+						if (!allowedTypes.includes(e.target.files[0].type)) {
+							alert("Only PDF and image files are allowed.");
+							fileInput.value = "";
+							if (label) label.textContent = "No file chosen";
+							if (sizeCell) sizeCell.textContent = "-";
+							if (label_filename) label_filename.value = "";
+							return;
+						}
+					if (e.target.files.length > 0) {
+						label.textContent = e.target.files[0].name;
+						label.classList.remove("text-muted");
+						if (label_filename.value == "") label_filename.value = e.target.files[0].name;
+						//label_filename.value = formatBytes(e.target.files[0].size);
+						sizeCell.textContent = formatBytes(e.target.files[0].size);
+						const rowId = row.dataset.rowId;
+						rowsData.set(rowId, {
+							file: e.target.files[0],
+							itemname: e.target.files[0].name,
+							text: '',
+							resp_scan: null,
+							resp_class: null
+						});
+					} else {
+						label.textContent = "No file chosen";
+						label.classList.add("text-muted");
+						sizeCell.textContent = "-";
+					}
+					}
+					
+				});
+				
+				document.getElementById("confirmDeleteBtn").addEventListener("click", function () {
+					if (rowToDelete) {
+						rowToDelete.remove();
+						rowToDelete = null;
+						deleteModal.hide();
+						updateRowNumbers();
+						rowsData.delete(rowToDelete.dataset.rowId);
+					}
+					deleteModal.hide();
+				});
+
+				document.getElementById("copyReviewBtn").addEventListener("click", function () {
+					reviewTextArea.select();
+					reviewTextArea.setSelectionRange(0, 999999); // for mobile
+				
+					navigator.clipboard.writeText(reviewTextArea.value).then(() => {
+					// Optional UX feedback
+					this.textContent = "Copied!";
+					setTimeout(() => {
+						this.textContent = "Copy";
+					}, 1200);
+					});
+				});
+				table.addEventListener("click", function (e) {
+					if (e.target.classList.contains("view-file-btn")) {
+						const row = e.target.closest("tr");
+						const input = row.querySelector(".real-file-input");
+						if (input.files.length > 0) {
+							const file = input.files[0];
+							const url = URL.createObjectURL(file);
+							window.open(url, "_blank");
+						} else {
+							alert("No file selected");
+						}
+					}
+				});
+				let classBtnEnable = false;
+				let finishScan = true;
+				const exportAllBtn = document.querySelector(".export-all-btn");
+				function updateStatusIcon(row, status) {
+					const cell = row.querySelector(".status-cell");
+					const exportBtn = row.querySelector(".export-btn");
+					const reviewBtn = row.querySelector(".review-btn");
+					if (status === "INCOMPLETE") {
+						cell.innerHTML = 
+					`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
+						<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+						<path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
+					</svg>`;
+					}
+					else if (status === "PENDING") {
+						cell.innerHTML = 
+					`<div class="spinner-border text-success" role="status">
+						<span class="visually-hidden">Loading...</span>
+					</div>`;
+					
+					}
+					else if (status === "COMPLETE") {
+						cell.innerHTML = 
+					`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16">
+						<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+						<path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/>
+					</svg>`;
+					if (exportBtn.classList.contains('disabled'))exportBtn.classList.remove('disabled');
+					if (reviewBtn.classList.contains('disabled'))reviewBtn.classList.remove('disabled');
+					classBtnEnable = true;
+				}
+					else if (status === "FAIL") cell.innerHTML = 
+					`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+						<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+						<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+					</svg>`;
+
+				}
+				async function sendRowToBackend(row, rowData) {
+					updateStatusIcon(row, "PENDING");
+				
+					const formData = new FormData();
+					formData.append("file", rowData.file); // ✅ FILE TRANSFER HERE
+				
+					try {
+					const response = await fetch("/scan-upload/", {
+						method: "POST",
+						body: formData
+					});
+				
+					if (!response.ok) throw new Error("Backend error " + response.status);
+				
+					const res_text = await response.json(); // plain text response
+					rowData.text = res_text["result"];
+					rowData.resp_scan = res_text["resp_scan"];
+					updateStatusIcon(row, "COMPLETE");
+					
+					} catch (err) {
+					updateStatusIcon(row, "FAIL");
+					}
+				}
+
+				async function classifyRows(row, rowData) {
+					const formData = new FormData();
+					formData.append("file", rowData.resp_scan); // ✅ FILE TRANSFER HERE
+				
+					try {
+					const response = await fetch("/classify-upload/", {
+						method: "POST",
+						body: formData
+					});
+				
+					if (!response.ok) throw new Error("Backend error " + response.status);
+				
+					const res_class = await response.json(); // plain text response
+					rowData.resp_class = res_class["resp_class"];
+					} catch (err) {}
+				}
+
+				const classBtn = document.getElementById("classify-btn");
+				document.getElementById("scan-btn").addEventListener("click", async function () {
+					finishScan = false;
+					if (!classBtn.classList.contains('disabled'))classBtn.classList.add('disabled');
+					for (const [rowId, rowData] of rowsData.entries()) {
+						if (!rowData.file) continue;
+						const row = document.querySelector(`tr[data-row-id="${rowId}"]`);
+						await sendRowToBackend(row, rowData); // sequential
+					}
+					if (exportAllBtn.classList.contains('disabled'))exportAllBtn.classList.remove('disabled');
+					finishScan = true;
+					if (finishScan && classBtnEnable) {
+						if (classBtn.classList.contains('disabled'))classBtn.classList.remove('disabled');
+					}
+				});
+
+				document.getElementById("classify-btn").addEventListener("click", async function () {
+					//const classModal = new bootstrap.Modal(document.getElementById("classify-btn"));
+					//classModal.show();
+					const classModal = new bootstrap.Modal(document.getElementById("classifyStartModal"));
+					classModal.show();
+					for (const [rowId, rowData] of rowsData.entries()) {
+						if (!rowData.resp_scan) continue;
+						const row = document.querySelector(`tr[data-row-id="${rowId}"]`);
+						await classifyRows(row, rowData); // sequential
+					}
+					let rc = 1;
+					for (const [rowId, rowData] of rowsData.entries()) {
+						if (rowData.resp_class) {
+							const row = document.querySelector(`tr[data-row-id="${rowId}"]`);
+							rowData.resp_class["itemname"] = row.querySelector(".filename-input").value;
+							rowsJSON[rc] = rowData.resp_class;
+						}
+						rc++;
+					}
+					sessionStorage.setItem("finalJSON", JSON.stringify(rowsJSON));
+					window.location.href = "{% url 'classify'%}";
+				});
+			}
+			else if (document.getElementById("resultBody")) {
+				function exportReport(fJSON) {
+					const doc = new jsPDF();
+					let pos = 0;
+					
+					Object.entries(fJSON).forEach(([rowId, rowData]) => {
+						doc.text("No." + rowId, 10, pos + 150);
+						doc.text("Itemname: " + rowData.itemname, 10, pos + 140);
+						doc.text("Document no. :" +rowData.document_no, 10, pos + 130);
+						doc.text("Issuer name: " + rowData.issuer_name, 10, pos + 120);
+						doc.text("Issuance date: " + rowData.issuance_date, 10, pos + 100);
+						doc.text("Due date: " + rowData.due_date, 10, pos + 90);
+						doc.text("Scope: " + rowData.scope, 10, pos + 80);
+						doc.text("Sub-class: " + rowData.sub_class, 10, pos + 70);
+						doc.text("Activity value: " + rowData.activity_value, 10, pos + 60);
+						doc.text("Activity unit: " + rowData.activity_unit, 10, pos + 50);
+						doc.text("Amount total paid: " + rowData.amount_total_paid, 10, pos + 40);
+						doc.text("Amount currency: " + rowData.amount_currency, 10, pos + 30);
+						doc.text("EF calculation: " + rowData.ef_calculation, 10, pos + 20);
+						doc.text("Confidence: " + rowData.confidence, 10, pos + 10);
+						pos += 150;
+					});
+					doc.text("Emission Report", 10, pos + 160);
+					doc.save("EmissionReport.pdf");
+				}
+				const finalJSON = sessionStorage.getItem("finalJSON");
+				let finalJSON2 = JSON.parse(finalJSON);
+				let tbody = document.getElementById("resultBody");
+				const confirmBtn = document.getElementById("confirm-btn");
+				const exportClassBtn = document.getElementById("export-class-btn");
+				const checkedConfirm = `
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check2-circle" viewBox="0 0 16 16">
+					<path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+					<path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+				  </svg>
+				`
+				Object.entries(finalJSON2).forEach(([rowId, rowData]) => {
+					const tr = document.createElement("tr");
+					tr.innerHTML = `
+					<th class = "col-1"  scope="row" style = "font-family:Schibsted Grotesk; size:8px;">${rowId}</th>
+					<td class = "col-2"  style = "font-family:Schibsted Grotesk; size:8px; max-width:100px; max-height: 15px;">${rowData.itemname}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px; max-width:100px; max-height: 15px;">${rowData.document_no}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.issuer_name}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.issuance_date}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.due_date}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.scope}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.sub_class}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.activity_value}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.activity_unit}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.amount_total_paid}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.amount_currency}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.ef_calculation}</td>
+					<td class = "col-2" style = "font-family:Schibsted Grotesk; size:8px;">${rowData.confidence}</td>
+					`;
+					tbody.appendChild(tr);
+				});
+				confirmBtn.addEventListener("click", function (e) {
+					e.target.innerHTML = `
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check2-circle" viewBox="0 0 16 16">
+						<path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+						<path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+					  </svg> Confirm
+					`;
+					if(exportClassBtn.classList.contains('disabled'))exportClassBtn.classList.remove('disabled');
+				});
+				exportClassBtn.addEventListener("click", function (e) {
+					exportReport(finalJSON2);
+				});
+			}
+			//document.querySelector("form").addEventListener("change", () => {
+			//	isDirty = true;
+			//});
+
+			//window.addEventListener("beforeunload", function (e) {
+				//if (!isDirty) return;
+				//e.preventDefault();
+				//e.returnValue = "";
+			//});
+		});
+
+	</script>
+	<script>
+		// mark dirty on any change
+
+	</script>
+</html>
